@@ -1,0 +1,98 @@
+[gd_scene load_steps=12 format=3 uid="uid://bnh82l8f7xukw"]
+
+[ext_resource type="FontFile" uid="uid://ddkypl54p7efq" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_dwo6e"]
+[ext_resource type="Script" uid="uid://dmw5rxhhdo4vc" path="res://scripts/death_screen.gd" id="1_mqh5l"]
+[ext_resource type="FontFile" uid="uid://dm541qiwn1d0x" path="res://assets/fonts/PixelOperator8.ttf" id="2_mqh5l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ns25"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gwety"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wfw3d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wtkkp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wraau"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vyrcq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vcvlw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqceo"]
+
+[node name="DeathScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mqh5l")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 197.0
+offset_top = 155.0
+offset_right = -195.0
+offset_bottom = -179.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00351917, 0.00351917, 0.00351916, 0.478431)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -246.0
+offset_top = -127.0
+offset_right = 266.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_dwo6e")
+theme_override_font_sizes/font_size = 64
+text = "You Died!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -207.0
+offset_top = 372.0
+offset_right = 221.0
+offset_bottom = 466.0
+grow_horizontal = 2
+theme_override_constants/separation = 30
+
+[node name="RetryButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.870588, 0.870588, 0.870588, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_mqh5l")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7ns25")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gwety")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wfw3d")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wtkkp")
+text = "Retry"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.868985, 0.868985, 0.868985, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_mqh5l")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wraau")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vyrcq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vcvlw")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hqceo")
+text = "Exit"

@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+.android/
+.export/
+
+# Imported asset files (Godot generates these automatically)
+*.import
+.import/
+
+# OS-specific junk files
+.DS_Store
+Thumbs.db
+
+# Temporary editor/project files
+*.tmp
+*.bak
+*.swp
+*.swo

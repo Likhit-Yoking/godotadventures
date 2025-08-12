@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://c0j3m035ee5du"]
+
+[ext_resource type="Texture2D" uid="uid://41bhmeh355ky" path="res://assets/sprites/Dimensional_Portal.png" id="1_j23ob"]
+[ext_resource type="Script" uid="uid://cb25e2qci88b" path="res://scripts/teleport.gd" id="1_s3e4k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3e4k"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_026p2"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwgga"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxeu2"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dce2l"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8qkw"]
+atlas = ExtResource("1_j23ob")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wd7vw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3e4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_026p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwgga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxeu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dce2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8qkw")
+}],
+"loop": true,
+"name": &"Tp",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dn7lb"]
+radius = 6.0
+
+[node name="Teleporter" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_s3e4k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wd7vw")
+animation = &"Tp"
+autoplay = "Tp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_dn7lb")
+
+[node name="DestinationPoint" type="Marker2D" parent="."]
+position = Vector2(-16, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="." to="DestinationPoint" method="_on_teleporter_body_entered"]
